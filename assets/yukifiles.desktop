@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=YukiFiles
+GenericName=Disk Usage Viewer
+Comment=See which files and folders take up your disk
+Exec=yukifiles %f
+Icon=yukifiles
+Terminal=false
+StartupWMClass=yukifiles
+Categories=System;Filesystem;
+Keywords=disk;space;usage;size;treemap;

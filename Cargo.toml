@@ -1,0 +1,15 @@
+[package]
+name = "yukifiles"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+repository = "https://github.com/xuefeng1331/YukiFiles"
+
+[dependencies]
+iced = { version = "0.14", features = ["canvas", "image-without-codecs", "tokio"] }
+libc = "0.2"
+rayon = "1.12"
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal"] }
+
+[profile.release]
+lto = "thin"
