@@ -8,7 +8,7 @@ fn main() {
     let mut args = std::env::args_os().skip(1);
     let first = args.next();
     match first.as_ref().and_then(|a| a.to_str()) {
-        Some("-h" | "--help") => println!("usage: yukifiles [folder]\n       yukifiles --scan <folder>   print the totals without a window"),
+        Some("-h" | "--help") => println!("usage: deepsearch [folder]\n       deepsearch --scan <folder>   print the totals without a window"),
         Some("--scan") => {
             let folder = args.next().map_or_else(|| ".".into(), PathBuf::from);
             match scan::scan(&folder, &scan::Progress::new()) {
@@ -29,6 +29,6 @@ fn main() {
 }
 
 fn fail(message: &str) -> ! {
-    eprintln!("yukifiles: {message}");
+    eprintln!("deepsearch: {message}");
     std::process::exit(1);
 }

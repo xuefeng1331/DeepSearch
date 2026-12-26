@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=YukiFiles
+Name=DeepSearch
 GenericName=Disk Usage Viewer
 Comment=See which files and folders take up your disk
-Exec=yukifiles %f
-Icon=yukifiles
+Exec=deepsearch %f
+Icon=deepsearch
 Terminal=false
-StartupWMClass=yukifiles
+StartupWMClass=deepsearch
 Categories=System;Filesystem;
 Keywords=disk;space;usage;size;treemap;

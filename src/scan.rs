@@ -442,7 +442,7 @@ pub mod tests {
     /// a fresh folder: big/ (sub/300k.mp4, 100k.rs and a hard link to it), small.txt, a link loop, a locked folder
     pub fn sample(name: &str) -> PathBuf {
         use std::os::unix::fs::PermissionsExt;
-        let dir = std::env::temp_dir().join(format!("yukifiles-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("deepsearch-{name}-{}", std::process::id()));
         fs::create_dir_all(dir.join("big/sub")).unwrap();
         fs::create_dir_all(dir.join("locked")).unwrap();
         fs::write(dir.join("big/sub/300k.mp4"), vec![1; 300 << 10]).unwrap();

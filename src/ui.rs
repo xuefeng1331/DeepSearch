@@ -160,14 +160,14 @@ pub fn run(start: Option<PathBuf>) -> iced::Result {
         .title(App::title)
         .theme(|_: &App| {
             Theme::custom(
-                "YukiFiles",
+                "DeepSearch",
                 iced::theme::Palette { background: BG, text: INK, primary: ACCENT, success: ACCENT, warning: DANGER, danger: DANGER },
             )
         })
         .window(window::Settings {
             size: Size::new(1100.0, 760.0),
             min_size: Some(Size::new(640.0, 440.0)),
-            platform_specific: window::settings::PlatformSpecific { application_id: "yukifiles".into(), ..Default::default() },
+            platform_specific: window::settings::PlatformSpecific { application_id: "deepsearch".into(), ..Default::default() },
             ..Default::default()
         })
         .subscription(App::subscription)
@@ -177,8 +177,8 @@ pub fn run(start: Option<PathBuf>) -> iced::Result {
 impl App {
     fn title(&self) -> String {
         match &self.loaded {
-            Some(l) => format!("{} - YukiFiles", l.tree.root.display()),
-            None => "YukiFiles".into(),
+            Some(l) => format!("{} - DeepSearch", l.tree.root.display()),
+            None => "DeepSearch".into(),
         }
     }
 
@@ -987,7 +987,7 @@ fn command(program: &str, args: &[std::ffi::OsString]) -> Result<(), String> {
 fn run_quietly(program: &'static str, args: Vec<std::ffi::OsString>) -> Task<Message> {
     std::thread::spawn(move || {
         if let Err(e) = command(program, &args) {
-            eprintln!("yukifiles: {e}");
+            eprintln!("deepsearch: {e}");
         }
     });
     Task::none()
@@ -1007,7 +1007,7 @@ fn reveal(path: PathBuf) -> Task<Message> {
         if command("gdbus", &show).is_err()
             && let Err(e) = command("xdg-open", &[path.parent().unwrap_or(&path).into()])
         {
-            eprintln!("yukifiles: {e}");
+            eprintln!("deepsearch: {e}");
         }
     });
     Task::none()

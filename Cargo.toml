@@ -1,9 +1,9 @@
 [package]
-name = "yukifiles"
+name = "deepsearch"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/xuefeng1331/YukiFiles"
+repository = "https://github.com/xuefeng1331/DeepSearch"
 
 [dependencies]
 iced = { version = "0.14", features = ["canvas", "image-without-codecs", "tokio"] }
