@@ -11,7 +11,8 @@ Shows what takes up your disk, like WizTree, for Linux.
 To add it to the app launcher:
 
     install -Dm755 target/release/deepsearch ~/.local/bin/deepsearch
-    install -Dm644 assets/deepsearch.desktop ~/.local/share/applications/deepsearch.desktop
+    mkdir -p ~/.local/share/applications
+    sed "s|^Exec=|&$HOME/.local/bin/|" assets/deepsearch.desktop > ~/.local/share/applications/deepsearch.desktop
     install -Dm644 assets/deepsearch.svg ~/.local/share/icons/hicolor/scalable/apps/deepsearch.svg
 
 Keys: arrows, Page Up/Down, Home/End, Enter (open), Delete (move to Trash), F5 (rescan), Esc (cancel).
